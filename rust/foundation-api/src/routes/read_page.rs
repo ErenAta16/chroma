@@ -11,13 +11,13 @@
 
 use crate::routes::links::page_url;
 use crate::routes::{caller_token, whoami::whoami_and_authorize};
-use crate::wiki::WikiClientError;
 use crate::wiki::page::{meta_int, meta_str, meta_str_array};
+use crate::wiki::WikiClientError;
 use crate::{auth::AuthzAction, errors::ServerError, server::FoundationApiServer};
-use axum::{Json, extract::State, http::HeaderMap};
-use chroma::ChromaCollection;
+use axum::{extract::State, http::HeaderMap, Json};
 use chroma::client::ChromaHttpClientError;
 use chroma::types::{Key, SearchPayload, SearchResponse};
+use chroma::ChromaCollection;
 use chroma_error::{ChromaError, ChromaValidationError, ErrorCodes};
 use chroma_types::{
     Metadata, MetadataComparison, MetadataExpression, MetadataValue, PrimitiveOperator, Where,

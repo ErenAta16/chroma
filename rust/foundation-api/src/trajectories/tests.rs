@@ -14,14 +14,14 @@ use super::limits::{
 };
 use super::metadata::metadata_for_key;
 use super::record_format::{
-    ChromaRecord, TrajectoryHeader, collect_entry_records, collect_file_records,
-    collect_finalization_records, load_one_from_documents, read_trajectory_header,
-    trajectory_header_key,
+    collect_entry_records, collect_file_records, collect_finalization_records,
+    load_one_from_documents, read_trajectory_header, trajectory_header_key, ChromaRecord,
+    TrajectoryHeader,
 };
 use chroma::{
-    ChromaCollection, ChromaHttpClient,
     client::{ChromaHttpClientOptions, ChromaRetryOptions},
     types::MetadataValue,
+    ChromaCollection, ChromaHttpClient,
 };
 use chroma_types::Collection;
 use httpmock::MockServer;
@@ -676,21 +676,15 @@ fn citations_reject_unsupported_page_write_operation() -> TestResult {
 fn save_and_load_finalized_file_roundtrips() -> TestResult {
     let file = sample_file(Uuid::parse_str("00000000-0000-0000-0000-000000000001")?);
     let records = records_for_file(&file, WriteState::Finalized)?;
-    assert!(
-        records
-            .iter()
-            .all(|record| record.document.len() <= VALUE_MAX_BYTES)
-    );
-    assert!(
-        records
-            .iter()
-            .all(|record| record.id.len() <= KEY_MAX_BYTES)
-    );
-    assert!(
-        records
-            .iter()
-            .any(|record| record.id.contains("/chunks/00001"))
-    );
+    assert!(records
+        .iter()
+        .all(|record| record.document.len() <= VALUE_MAX_BYTES));
+    assert!(records
+        .iter()
+        .all(|record| record.id.len() <= KEY_MAX_BYTES));
+    assert!(records
+        .iter()
+        .any(|record| record.id.contains("/chunks/00001")));
 
     let documents = documents_from_records(&records);
     let loaded = load_one_from_documents(&documents, file.trajectory.id, true)?;

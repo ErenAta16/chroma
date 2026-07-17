@@ -9,9 +9,9 @@
 use std::future::Future;
 
 use axum::{
-    Json,
     extract::{Path, Query, State},
     http::HeaderMap,
+    Json,
 };
 use chroma_error::{ChromaError, ErrorCodes};
 use serde::{Deserialize, Serialize};
@@ -25,10 +25,10 @@ use crate::{
     routes::{caller_token, whoami::whoami_and_authorize},
     server::FoundationApiServer,
     trajectories::{
-        Action, AppendTrajectoryEntriesRequest, GenerateTrajectoryFile, Observation,
-        ToolCallMetadata, TrajectoryEntry, TrajectoryError, TrajectoryWriteResponse,
         append_open_generate_trajectory, create_open_generate_trajectory,
         finalize_open_generate_trajectory, load_generate_trajectory, save_generate_trajectory,
+        Action, AppendTrajectoryEntriesRequest, GenerateTrajectoryFile, Observation,
+        ToolCallMetadata, TrajectoryEntry, TrajectoryError, TrajectoryWriteResponse,
     },
 };
 
